@@ -1,6 +1,7 @@
 # Alunos
 - Mauro Gutemberg Magalhães Barros
 - Breno de Souza Guedes
+- Davi de Souza Santos Barbosa
 
 # Loja de Produtos — Projeto integrador
 
