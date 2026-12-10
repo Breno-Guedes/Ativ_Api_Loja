@@ -1,3 +1,6 @@
+# Alunos
+- Mauro Gutemberg
+
 # Loja de Produtos — Projeto integrador
 
 Backend para cadastro e gerenciamento do catálogo de uma loja, desenvolvido com Spring Boot, Spring Data JPA e PostgreSQL.
