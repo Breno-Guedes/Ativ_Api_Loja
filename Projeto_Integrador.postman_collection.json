@@ -1,0 +1,109 @@
+{
+  "info": {
+    "name": "Loja de Produtos - API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Cadastrar produto",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://localhost:8081/produtos",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nome\": \"Camiseta\",\n  \"descricao\": \"Camiseta de algodão\",\n  \"preco\": 59.90,\n  \"quantidadeEstoque\": 20\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Listar produtos",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8081/produtos"
+      }
+    },
+    {
+      "name": "Consultar produto por ID",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8081/produtos/1"
+      }
+    },
+    {
+      "name": "Atualizar produto",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://localhost:8081/produtos/1",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nome\": \"Camiseta atualizada\",\n  \"descricao\": \"Camiseta de algodão\",\n  \"preco\": 64.90,\n  \"quantidadeEstoque\": 18\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Excluir produto",
+      "request": {
+        "method": "DELETE",
+        "url": "http://localhost:8081/produtos/1"
+      }
+    },
+    {
+      "name": "Consultar produto inexistente (404)",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8081/produtos/999999"
+      }
+    },
+    {
+      "name": "Atualizar produto inexistente (404)",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://localhost:8081/produtos/999999",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nome\": \"Produto inexistente\",\n  \"descricao\": \"Teste de ID inexistente\",\n  \"preco\": 10.00,\n  \"quantidadeEstoque\": 1\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Excluir produto inexistente (404)",
+      "request": {
+        "method": "DELETE",
+        "url": "http://localhost:8081/produtos/999999"
+      }
+    }
+  ]
+}
