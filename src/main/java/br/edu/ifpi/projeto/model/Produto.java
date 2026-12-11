@@ -6,9 +6,9 @@ import java.math.BigDecimal;
 @Entity
 @Table(name = "produtos")
 public class Produto {
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+  @Id
+  @GeneratedValue(strategy = GenerationType.IDENTITY)
+  private Long id;
 
     private String nome;
     private String descricao;
@@ -81,4 +81,5 @@ public class Produto {
     public void setCodigoBarras(String codigoBarras) {
         this.codigoBarras = codigoBarras;
     }
+
 }
