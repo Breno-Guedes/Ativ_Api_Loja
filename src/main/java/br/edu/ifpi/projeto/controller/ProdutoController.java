@@ -27,6 +27,21 @@ public class ProdutoController {
         return service.listar();
     }
 
+    @GetMapping("/buscar")
+    public List<Produto> buscarPorNome(@RequestParam String nome) {
+        return service.buscarPorNome(nome);
+    }
+
+    @GetMapping("/categoria/{categoria}")
+    public List<Produto> listarPorCategoria(@PathVariable String categoria) {
+        return service.listarPorCategoria(categoria);
+    }
+
+    @GetMapping("/estoque-baixo")
+    public List<Produto> listarEstoqueBaixo(@RequestParam(defaultValue = "5") Integer limite) {
+        return service.listarEstoqueBaixo(limite);
+    }
+
     @GetMapping("/{id}")
     public Produto consultarPorId(@PathVariable Long id) {
         return service.consultarPorId(id);

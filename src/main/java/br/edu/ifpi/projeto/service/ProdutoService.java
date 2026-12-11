@@ -25,6 +25,24 @@ public class ProdutoService {
         return repository.findAll();
     }
 
+    public List<Produto> buscarPorNome(String nome) {
+        if (nome == null || nome.isBlank()) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Informe um nome para a busca.");
+        }
+        return repository.findByNomeContainingIgnoreCase(nome.trim());
+    }
+
+    public List<Produto> listarPorCategoria(String categoria) {
+        return repository.findByCategoriaIgnoreCase(categoria);
+    }
+
+    public List<Produto> listarEstoqueBaixo(Integer limite) {
+        if (limite == null || limite < 0) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "O limite de estoque deve ser zero ou maior.");
+        }
+        return repository.findByQuantidadeEstoqueLessThanEqual(limite);
+    }
+
     public Produto consultarPorId(Long id) {
         return repository.findById(id)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
@@ -36,6 +54,9 @@ public class ProdutoService {
         produto.setDescricao(produtoAtualizado.getDescricao());
         produto.setPreco(produtoAtualizado.getPreco());
         produto.setQuantidadeEstoque(produtoAtualizado.getQuantidadeEstoque());
+        produto.setCategoria(produtoAtualizado.getCategoria());
+        produto.setMarca(produtoAtualizado.getMarca());
+        produto.setCodigoBarras(produtoAtualizado.getCodigoBarras());
         return repository.save(produto);
     }
 

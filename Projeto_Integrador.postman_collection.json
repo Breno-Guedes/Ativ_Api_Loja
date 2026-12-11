@@ -17,7 +17,7 @@
         "url": "http://localhost:8081/produtos",
         "body": {
           "mode": "raw",
-          "raw": "{\n  \"nome\": \"Camiseta\",\n  \"descricao\": \"Camiseta de algodão\",\n  \"preco\": 59.90,\n  \"quantidadeEstoque\": 20\n}",
+          "raw": "{\n  \"nome\": \"Camiseta\",\n  \"descricao\": \"Camiseta de algodão\",\n  \"preco\": 59.90,\n  \"quantidadeEstoque\": 20,\n  \"categoria\": \"Vestuario\",\n  \"marca\": \"IFPI Wear\",\n  \"codigoBarras\": \"7891234567890\"\n}",
           "options": {
             "raw": {
               "language": "json"
@@ -31,6 +31,27 @@
       "request": {
         "method": "GET",
         "url": "http://localhost:8081/produtos"
+      }
+    },
+    {
+      "name": "Buscar produtos por nome",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8081/produtos/buscar?nome=camisa"
+      }
+    },
+    {
+      "name": "Filtrar produtos por categoria",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8081/produtos/categoria/Vestuario"
+      }
+    },
+    {
+      "name": "Listar produtos com estoque baixo",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8081/produtos/estoque-baixo?limite=5"
       }
     },
     {
@@ -53,7 +74,7 @@
         "url": "http://localhost:8081/produtos/1",
         "body": {
           "mode": "raw",
-          "raw": "{\n  \"nome\": \"Camiseta atualizada\",\n  \"descricao\": \"Camiseta de algodão\",\n  \"preco\": 64.90,\n  \"quantidadeEstoque\": 18\n}",
+          "raw": "{\n  \"nome\": \"Camiseta atualizada\",\n  \"descricao\": \"Camiseta de algodão\",\n  \"preco\": 64.90,\n  \"quantidadeEstoque\": 18,\n  \"categoria\": \"Vestuario\",\n  \"marca\": \"IFPI Wear\",\n  \"codigoBarras\": \"7891234567890\"\n}",
           "options": {
             "raw": {
               "language": "json"
