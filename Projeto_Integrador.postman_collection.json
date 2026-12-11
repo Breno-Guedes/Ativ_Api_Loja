@@ -1,130 +1,528 @@
 {
   "info": {
-    "name": "Loja de Produtos - API",
+    "name": "Loja de Produtos - Testes por Requisitos Funcionais",
+    "description": "Execute a coleção inteira no Collection Runner, em ordem. Os cinco cadastros salvam os IDs gerados em variáveis para os testes de consulta, atualização e exclusão.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8081"
+    },
+    {
+      "key": "produtoId1",
+      "value": ""
+    },
+    {
+      "key": "produtoId2",
+      "value": ""
+    },
+    {
+      "key": "produtoId3",
+      "value": ""
+    },
+    {
+      "key": "produtoId4",
+      "value": ""
+    },
+    {
+      "key": "produtoId5",
+      "value": ""
+    },
+    {
+      "key": "produtoIdInexistente",
+      "value": "999999999"
+    }
+  ],
   "item": [
     {
-      "name": "Cadastrar produto",
-      "request": {
-        "method": "POST",
-        "header": [
-          {
-            "key": "Content-Type",
-            "value": "application/json"
-          }
-        ],
-        "url": "http://localhost:8081/produtos",
-        "body": {
-          "mode": "raw",
-          "raw": "{\n  \"nome\": \"Camiseta\",\n  \"descricao\": \"Camiseta de algodão\",\n  \"preco\": 59.90,\n  \"quantidadeEstoque\": 20,\n  \"categoria\": \"Vestuario\",\n  \"marca\": \"IFPI Wear\",\n  \"codigoBarras\": \"7891234567890\"\n}",
-          "options": {
-            "raw": {
-              "language": "json"
+      "name": "RF01 - Cadastrar produtos (5 exemplos)",
+      "item": [
+        {
+          "name": "RF01 - Cadastrar produto 1 de 5 - Camiseta",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('RF01: retorna HTTP 201', function () { pm.response.to.have.status(201); });",
+                  "const produto = pm.response.json();",
+                  "pm.test('RF01: produto recebe ID e campos enviados', function () {",
+                  "    pm.expect(produto.id).to.be.a('number');",
+                  "    pm.expect(produto.nome).to.eql('Camiseta básica');",
+                  "    pm.expect(produto.categoria).to.eql('Vestuario');",
+                  "});",
+                  "pm.collectionVariables.set('produtoId1', produto.id);"
+                ]
+              }
             }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Camiseta básica\",\n  \"descricao\": \"Camiseta de algodão para uso diário\",\n  \"preco\": 59.90,\n  \"quantidadeEstoque\": 20,\n  \"categoria\": \"Vestuario\",\n  \"marca\": \"IFPI Wear\",\n  \"codigoBarras\": \"7891234567890\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/produtos"
+          }
+        },
+        {
+          "name": "RF01 - Cadastrar produto 2 de 5 - Calça jeans",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('RF01: retorna HTTP 201', function () { pm.response.to.have.status(201); });",
+                  "const produto = pm.response.json();",
+                  "pm.test('RF01: produto recebe ID', function () { pm.expect(produto.id).to.be.a('number'); });",
+                  "pm.collectionVariables.set('produtoId2', produto.id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Calça jeans\",\n  \"descricao\": \"Calça jeans azul tamanho médio\",\n  \"preco\": 129.90,\n  \"quantidadeEstoque\": 7,\n  \"categoria\": \"Vestuario\",\n  \"marca\": \"Moda Corrente\",\n  \"codigoBarras\": \"7891234567891\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/produtos"
+          }
+        },
+        {
+          "name": "RF01 - Cadastrar produto 3 de 5 - Fone Bluetooth",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('RF01: retorna HTTP 201', function () { pm.response.to.have.status(201); });",
+                  "const produto = pm.response.json();",
+                  "pm.test('RF01: produto recebe ID', function () { pm.expect(produto.id).to.be.a('number'); });",
+                  "pm.collectionVariables.set('produtoId3', produto.id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Fone Bluetooth\",\n  \"descricao\": \"Fone sem fio com estojo carregador\",\n  \"preco\": 89.90,\n  \"quantidadeEstoque\": 4,\n  \"categoria\": \"Eletronicos\",\n  \"marca\": \"SomTech\",\n  \"codigoBarras\": \"7891234567892\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/produtos"
+          }
+        },
+        {
+          "name": "RF01 - Cadastrar produto 4 de 5 - Garrafa térmica",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('RF01: retorna HTTP 201', function () { pm.response.to.have.status(201); });",
+                  "const produto = pm.response.json();",
+                  "pm.test('RF01: produto recebe ID', function () { pm.expect(produto.id).to.be.a('number'); });",
+                  "pm.collectionVariables.set('produtoId4', produto.id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Garrafa térmica\",\n  \"descricao\": \"Garrafa térmica de 750 ml\",\n  \"preco\": 45.00,\n  \"quantidadeEstoque\": 3,\n  \"categoria\": \"Casa\",\n  \"marca\": \"Termolar\",\n  \"codigoBarras\": \"7891234567893\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/produtos"
+          }
+        },
+        {
+          "name": "RF01 - Cadastrar produto 5 de 5 - Caderno",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('RF01: retorna HTTP 201', function () { pm.response.to.have.status(201); });",
+                  "const produto = pm.response.json();",
+                  "pm.test('RF01: produto recebe ID', function () { pm.expect(produto.id).to.be.a('number'); });",
+                  "pm.collectionVariables.set('produtoId5', produto.id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Caderno A5\",\n  \"descricao\": \"Caderno de 96 folhas pautadas\",\n  \"preco\": 18.50,\n  \"quantidadeEstoque\": 12,\n  \"categoria\": \"Papelaria\",\n  \"marca\": \"Anota+\",\n  \"codigoBarras\": \"7891234567894\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/produtos"
           }
         }
-      }
+      ]
     },
     {
-      "name": "Listar produtos",
-      "request": {
-        "method": "GET",
-        "url": "http://localhost:8081/produtos"
-      }
-    },
-    {
-      "name": "Buscar produtos por nome",
-      "request": {
-        "method": "GET",
-        "url": "http://localhost:8081/produtos/buscar?nome=camisa"
-      }
-    },
-    {
-      "name": "Filtrar produtos por categoria",
-      "request": {
-        "method": "GET",
-        "url": "http://localhost:8081/produtos/categoria/Vestuario"
-      }
-    },
-    {
-      "name": "Listar produtos com estoque baixo",
-      "request": {
-        "method": "GET",
-        "url": "http://localhost:8081/produtos/estoque-baixo?limite=5"
-      }
-    },
-    {
-      "name": "Consultar produto por ID",
-      "request": {
-        "method": "GET",
-        "url": "http://localhost:8081/produtos/1"
-      }
-    },
-    {
-      "name": "Atualizar produto",
-      "request": {
-        "method": "PUT",
-        "header": [
-          {
-            "key": "Content-Type",
-            "value": "application/json"
-          }
-        ],
-        "url": "http://localhost:8081/produtos/1",
-        "body": {
-          "mode": "raw",
-          "raw": "{\n  \"nome\": \"Camiseta atualizada\",\n  \"descricao\": \"Camiseta de algodão\",\n  \"preco\": 64.90,\n  \"quantidadeEstoque\": 18,\n  \"categoria\": \"Vestuario\",\n  \"marca\": \"IFPI Wear\",\n  \"codigoBarras\": \"7891234567890\"\n}",
-          "options": {
-            "raw": {
-              "language": "json"
+      "name": "RF02 - Listar produtos",
+      "item": [
+        {
+          "name": "RF02 - Listar todos os produtos",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('RF02: retorna HTTP 200', function () { pm.response.to.have.status(200); });",
+                  "pm.test('RF02: resposta é uma lista com ao menos cinco produtos', function () {",
+                  "    const produtos = pm.response.json();",
+                  "    pm.expect(produtos).to.be.an('array');",
+                  "    pm.expect(produtos.length).to.be.at.least(5);",
+                  "});"
+                ]
+              }
             }
+          ],
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/produtos"
           }
         }
-      }
+      ]
     },
     {
-      "name": "Excluir produto",
-      "request": {
-        "method": "DELETE",
-        "url": "http://localhost:8081/produtos/1"
-      }
-    },
-    {
-      "name": "Consultar produto inexistente (404)",
-      "request": {
-        "method": "GET",
-        "url": "http://localhost:8081/produtos/999999"
-      }
-    },
-    {
-      "name": "Atualizar produto inexistente (404)",
-      "request": {
-        "method": "PUT",
-        "header": [
-          {
-            "key": "Content-Type",
-            "value": "application/json"
-          }
-        ],
-        "url": "http://localhost:8081/produtos/999999",
-        "body": {
-          "mode": "raw",
-          "raw": "{\n  \"nome\": \"Produto inexistente\",\n  \"descricao\": \"Teste de ID inexistente\",\n  \"preco\": 10.00,\n  \"quantidadeEstoque\": 1\n}",
-          "options": {
-            "raw": {
-              "language": "json"
+      "name": "RF03 - Consultar produto por ID",
+      "item": [
+        {
+          "name": "RF03 - Consultar primeiro produto cadastrado",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('RF03: retorna HTTP 200', function () { pm.response.to.have.status(200); });",
+                  "pm.test('RF03: ID retornado corresponde ao solicitado', function () {",
+                  "    pm.expect(String(pm.response.json().id)).to.eql(pm.collectionVariables.get('produtoId1'));",
+                  "});"
+                ]
+              }
             }
+          ],
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/produtos/{{produtoId1}}"
+          }
+        },
+        {
+          "name": "RF03 - Consultar ID inexistente (esperado 404)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('RF03: ID inexistente retorna HTTP 404', function () { pm.response.to.have.status(404); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/produtos/{{produtoIdInexistente}}"
           }
         }
-      }
+      ]
     },
     {
-      "name": "Excluir produto inexistente (404)",
-      "request": {
-        "method": "DELETE",
-        "url": "http://localhost:8081/produtos/999999"
-      }
+      "name": "RF04 - Atualizar produto",
+      "item": [
+        {
+          "name": "RF04 - Atualizar primeiro produto cadastrado",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('RF04: retorna HTTP 200', function () { pm.response.to.have.status(200); });",
+                  "pm.test('RF04: dados foram atualizados e ID foi preservado', function () {",
+                  "    const produto = pm.response.json();",
+                  "    pm.expect(produto.nome).to.eql('Camiseta básica atualizada');",
+                  "    pm.expect(String(produto.id)).to.eql(pm.collectionVariables.get('produtoId1'));",
+                  "    pm.expect(produto.quantidadeEstoque).to.eql(18);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Camiseta básica atualizada\",\n  \"descricao\": \"Camiseta de algodão, modelo atualizado\",\n  \"preco\": 64.90,\n  \"quantidadeEstoque\": 18,\n  \"categoria\": \"Vestuario\",\n  \"marca\": \"IFPI Wear\",\n  \"codigoBarras\": \"7891234567890\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/produtos/{{produtoId1}}"
+          }
+        },
+        {
+          "name": "RF04 - Atualizar ID inexistente (esperado 404)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('RF04: ID inexistente retorna HTTP 404', function () { pm.response.to.have.status(404); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Produto inexistente\",\n  \"descricao\": \"Teste de atualização com ID inexistente\",\n  \"preco\": 10.00,\n  \"quantidadeEstoque\": 1,\n  \"categoria\": \"Teste\",\n  \"marca\": \"Teste\",\n  \"codigoBarras\": \"0000000000000\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/produtos/{{produtoIdInexistente}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "RF05 - Excluir produto",
+      "item": [
+        {
+          "name": "RF05 - Excluir quinto produto cadastrado",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('RF05: exclusão retorna HTTP 204', function () { pm.response.to.have.status(204); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/produtos/{{produtoId5}}"
+          }
+        },
+        {
+          "name": "RF05 - Excluir ID inexistente (esperado 404)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('RF05: ID inexistente retorna HTTP 404', function () { pm.response.to.have.status(404); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/produtos/{{produtoIdInexistente}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "RF06 - Buscar e filtrar produtos",
+      "item": [
+        {
+          "name": "RF06 - Buscar por parte do nome",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('RF06: busca por nome retorna HTTP 200', function () { pm.response.to.have.status(200); });",
+                  "pm.test('RF06: resultado contém produto com o termo pesquisado', function () {",
+                  "    const produtos = pm.response.json();",
+                  "    pm.expect(produtos).to.be.an('array');",
+                  "    pm.expect(produtos.some(function (produto) { return produto.nome.toLowerCase().includes('camis'); })).to.be.true;",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/produtos/buscar?nome=camis"
+          }
+        },
+        {
+          "name": "RF06 - Buscar com nome vazio (esperado 400)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('RF06: busca sem nome retorna HTTP 400', function () { pm.response.to.have.status(400); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/produtos/buscar?nome="
+          }
+        },
+        {
+          "name": "RF06 - Filtrar por categoria",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('RF06: filtro por categoria retorna HTTP 200', function () { pm.response.to.have.status(200); });",
+                  "pm.test('RF06: produtos retornados pertencem à categoria solicitada', function () {",
+                  "    const produtos = pm.response.json();",
+                  "    pm.expect(produtos).to.be.an('array').that.is.not.empty;",
+                  "    pm.expect(produtos.every(function (produto) { return produto.categoria.toLowerCase() === 'vestuario'; })).to.be.true;",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/produtos/categoria/Vestuario"
+          }
+        },
+        {
+          "name": "RF06 - Consultar estoque baixo (limite 5)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('RF06: consulta de estoque baixo retorna HTTP 200', function () { pm.response.to.have.status(200); });",
+                  "pm.test('RF06: todos os produtos estão no limite ou abaixo dele', function () {",
+                  "    const produtos = pm.response.json();",
+                  "    pm.expect(produtos).to.be.an('array').that.is.not.empty;",
+                  "    pm.expect(produtos.every(function (produto) { return produto.quantidadeEstoque <= 5; })).to.be.true;",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/produtos/estoque-baixo?limite=5"
+          }
+        },
+        {
+          "name": "RF06 - Consultar com limite negativo (esperado 400)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('RF06: limite negativo retorna HTTP 400', function () { pm.response.to.have.status(400); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/produtos/estoque-baixo?limite=-1"
+          }
+        }
+      ]
     }
   ]
 }
