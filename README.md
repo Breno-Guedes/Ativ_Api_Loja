@@ -1,73 +1,59 @@
-# Alunos
+# Loja de Produtos - API
+
+API REST desenvolvida para o Projeto Integrador da disciplina de Programação para Internet II. O sistema permite cadastrar e gerenciar produtos de uma loja por meio de operações HTTP.
+
+## Integrantes
+
 - Mauro Gutemberg Magalhães Barros
 - Breno de Souza Guedes
 - Davi de Souza Santos Barbosa
 
-# Loja de Produtos — Projeto integrador
+## Informações acadêmicas
 
-Backend para cadastro e gerenciamento do catálogo de uma loja, desenvolvido com Spring Boot, Spring Data JPA e PostgreSQL.
+- **Curso:** Tecnologia em Análise e Desenvolvimento de Sistemas
+- **Instituição:** IFPI - Campus Corrente
+- **Disciplina:** Programação para Internet II
+- **Professor:** Misael Costa Júnior
 
-**Curso:** Tecnologia em Análise e Desenvolvimento de Sistemas — IFPI Campus Corrente  
-**Disciplina:** Programação para Internet II  
-**Professor:** Misael Costa Júnior
+## Tecnologias utilizadas
 
-## Entidade e banco de dados
+- Java 21
+- Spring Boot 3.5.8
+- Spring Web
+- Spring Data JPA
+- PostgreSQL
+- Maven
 
-A entidade `Produto` representa um produto à venda e possui:
+## Arquitetura
 
-| Atributo | Tipo Java |
-|---|---|
-| `id` | `Long` |
-| `nome` | `String` |
-| `descricao` | `String` |
-| `preco` | `BigDecimal` |
-| `quantidadeEstoque` | `Integer` |
-| `categoria` | `String` |
-| `marca` | `String` |
-| `codigoBarras` | `String` |
+A aplicação segue uma separação em camadas:
 
-O recurso da API é `/produtos`, armazenado na tabela `produtos`.
+- `controller`: recebe as requisições HTTP e expõe os endpoints.
+- `service`: contém as regras de negócio e o tratamento de erros.
+- `repository`: realiza a persistência dos dados com Spring Data JPA.
+- `model`: representa a entidade `Produto`.
 
-Crie o banco `projeto_integrador` no PostgreSQL. Copie `.env.example` para `.env` e informe as credenciais locais do PostgreSQL nesse arquivo. O `application.properties` carrega `.env` se existir; alternativamente, as variáveis de ambiente `DB_USER` e `DB_PASSWORD` podem ser usadas. Ajuste a URL JDBC se a porta ou o banco forem diferentes. O arquivo `.env` está ignorado pelo Git; não publique credenciais reais.
+## Modelo de dados
 
-No PowerShell, crie o arquivo local com:
+A entidade `Produto` é armazenada na tabela `produtos`.
 
-```powershell
-Copy-Item .env.example .env
-```
-
-## Execução
-
-Requisitos: Java 21 ou superior, Maven e PostgreSQL.
-
-Na raiz do projeto:
-
-```bash
-mvn clean compile
-mvn spring-boot:run
-```
-
-A API ficará disponível em `http://localhost:8081`.
-
-## Endpoints
-
-| Método | Endpoint | Resultado |
+| Campo | Tipo Java | Descrição |
 |---|---|---|
-| `POST` | `/produtos` | Cadastra produto (201) |
-| `GET` | `/produtos` | Lista produtos |
-| `GET` | `/produtos/buscar?nome=camisa` | Busca produtos por parte do nome (ignora maiúsculas/minúsculas) |
-| `GET` | `/produtos/categoria/{categoria}` | Filtra produtos por categoria |
-| `GET` | `/produtos/estoque-baixo?limite=5` | Lista produtos com estoque menor ou igual ao limite (padrão: 5) |
-| `GET` | `/produtos/{id}` | Consulta por ID (404 se não existir) |
-| `PUT` | `/produtos/{id}` | Atualiza produto (404 se não existir) |
-| `DELETE` | `/produtos/{id}` | Exclui produto (204; 404 se não existir) |
+| `id` | `Long` | Identificador gerado automaticamente |
+| `nome` | `String` | Nome do produto |
+| `descricao` | `String` | Descrição do produto |
+| `preco` | `BigDecimal` | Preço do produto |
+| `quantidadeEstoque` | `Integer` | Quantidade disponível em estoque |
+| `categoria` | `String` | Categoria do produto |
+| `marca` | `String` | Marca do produto |
+| `codigoBarras` | `String` | Código de barras |
 
-Exemplo de corpo JSON para cadastro e atualização:
+Exemplo de JSON:
 
 ```json
 {
-  "nome": "Camiseta",
-  "descricao": "Camiseta de algodão",
+  "nome": "Camiseta básica",
+  "descricao": "Camiseta de algodão para uso diário",
   "preco": 59.90,
   "quantidadeEstoque": 20,
   "categoria": "Vestuário",
@@ -76,10 +62,146 @@ Exemplo de corpo JSON para cadastro e atualização:
 }
 ```
 
-Para verificar os registros no pgAdmin:
+## Pré-requisitos
+
+- Java 21
+- Maven
+- PostgreSQL
+
+## Configuração do banco de dados
+
+1. Crie o banco `projeto_integrador` no PostgreSQL.
+
+```sql
+CREATE DATABASE projeto_integrador;
+```
+
+2. Na raiz do projeto, copie o arquivo de exemplo de configuração:
+
+```powershell
+Copy-Item .env.example .env
+```
+
+3. Edite o `.env` e informe o usuário e a senha do PostgreSQL:
+
+```properties
+DB_USER=postgres
+DB_PASSWORD=sua_senha
+```
+
+O arquivo `.env` é carregado automaticamente pelo Spring e está ignorado pelo Git. Também é possível configurar `DB_USER` e `DB_PASSWORD` diretamente como variáveis de ambiente.
+
+As configurações padrão são:
+
+- URL JDBC: `jdbc:postgresql://localhost:5432/projeto_integrador`
+- Porta da API: `8081`
+- Usuário padrão: `postgres`
+
+Se o banco estiver em outra porta ou usar outro nome, altere `spring.datasource.url` em `src/main/resources/application.properties`.
+
+## Executando o projeto
+
+Na raiz do projeto, compile e execute:
+
+```powershell
+mvn clean compile
+mvn spring-boot:run
+```
+
+Também é possível iniciar a aplicação executando a classe `ApiProjetoApplication` pela IDE.
+
+A API ficará disponível em:
+
+```text
+http://localhost:8081
+```
+
+## Endpoints
+
+Todos os endpoints de produtos são iniciados por `/produtos`.
+
+| Método | Endpoint | Descrição | Resposta |
+|---|---|---|---|
+| `POST` | `/produtos` | Cadastra um produto | `201 Created` |
+| `GET` | `/produtos` | Lista todos os produtos | `200 OK` |
+| `GET` | `/produtos/buscar?nome=camisa` | Busca por parte do nome, sem diferenciar maiúsculas e minúsculas | `200 OK` ou `400 Bad Request` se o nome estiver vazio |
+| `GET` | `/produtos/categoria/{categoria}` | Lista produtos pela categoria | `200 OK` |
+| `GET` | `/produtos/estoque-baixo?limite=5` | Lista produtos com estoque menor ou igual ao limite; o padrão é `5` | `200 OK` ou `400 Bad Request` se o limite for negativo |
+| `GET` | `/produtos/{id}` | Consulta um produto pelo ID | `200 OK` ou `404 Not Found` |
+| `PUT` | `/produtos/{id}` | Atualiza os dados de um produto | `200 OK` ou `404 Not Found` |
+| `DELETE` | `/produtos/{id}` | Exclui um produto | `204 No Content` ou `404 Not Found` |
+
+### Exemplos
+
+Cadastrar um produto:
+
+```powershell
+curl.exe -X POST http://localhost:8081/produtos `
+  -H "Content-Type: application/json" `
+  -d '{\"nome\":\"Camiseta\",\"descricao\":\"Camiseta de algodao\",\"preco\":59.90,\"quantidadeEstoque\":20,\"categoria\":\"Vestuário\",\"marca\":\"IFPI Wear\",\"codigoBarras\":\"7891234567890\"}'
+```
+
+Consultar todos os produtos:
+
+```powershell
+curl.exe http://localhost:8081/produtos
+```
+
+Buscar por nome:
+
+```powershell
+curl.exe "http://localhost:8081/produtos/buscar?nome=camisa"
+```
+
+Consultar por ID:
+
+```powershell
+curl.exe http://localhost:8081/produtos/1
+```
+
+## Testando com Postman
+
+Na raiz do projeto existe a coleção:
+
+```text
+Projeto_Integrador.postman_collection.json
+```
+
+Para importar no Postman:
+
+1. Selecione **Import**.
+2. Carregue o arquivo da coleção.
+3. Confirme que a variável `baseUrl` está configurada como `http://localhost:8081`.
+4. Execute as requisições individualmente ou use o **Collection Runner**.
+
+A coleção cobre os requisitos funcionais de cadastro, consulta, busca, atualização e exclusão.
+
+## Verificando os dados no PostgreSQL
+
+Com a aplicação em execução, consulte os registros no pgAdmin ou no terminal:
 
 ```sql
 SELECT * FROM produtos;
 ```
 
-A coleção `Projeto_Integrador.postman_collection.json` contém exemplos de requisições para todos os endpoints.
+O Hibernate cria e atualiza a estrutura da tabela automaticamente por causa de:
+
+```properties
+spring.jpa.hibernate.ddl-auto=update
+```
+
+## Estrutura do projeto
+
+```text
+src/
+└── main/
+    ├── java/br/edu/ifpi/projeto/
+    │   ├── ApiProjetoApplication.java
+    │   ├── controller/ProdutoController.java
+    │   ├── model/Produto.java
+    │   ├── repository/ProdutoRepository.java
+    │   └── service/ProdutoService.java
+    └── resources/application.properties
+pom.xml
+Projeto_Integrador.postman_collection.json
+```
